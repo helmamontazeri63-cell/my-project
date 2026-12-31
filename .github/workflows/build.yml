@@ -1,0 +1,53 @@
+name: Build APK
+workflow_dispatch:
+push.
+branches:main
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@vp
+- uses: actions/setup-node@vp
+with:
+node-version: ry
+- uses: actions/setup-java@vp
+with:
+distribution: temurin
+java-version:r1
+-name: Prepare app
+run:1
+cp index.html manifest.json sw.js share.js www/
+sed_i'sl</body>|<script src-"share.js"></script></body>l'www/index.html
+npm init-y
+npmi@capacitor/core@v@capacitor/cli@v@capacitor/android@v@capacitor/share@y
+@capacitor/filesystem@v @capacitor/app@v@capgo/capacitor-printer@v...1f htmla-qrcode@r.r.x
+cp node_modules/htmla-qrcode/htmla-qrcode.min.js www/
+npmi@capgo/capacitor-native-biometric@y ll echo 'biometric plugin not installed
+npx cap init Faktor com.ermia.faktor --web-dir www
+npx cap sync android
+sed-i'sl<applicationl<uses-permission android:name="android.permission.USE_BIOMETRIC"/>\n
+<uses-permission android:name-"android.permission.CAMERA"/>In <uses-permission
+android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="y4"/>\n
+<uses-permission android:name-"android.permission.READ_EXTERNAL_STORAGE"
+android:maxSdkVersion="mr"/>\n <applicationl'android/app/src/main/AndroidManifest.xml
+sed-i's|<string name-"app_name">.*</string>|<string name-"app_name">,9;ú</string>!'android/
+app/src/main/res/values/strings.xml
+sed-i'sl<item name="android:background">@drawable/splash</item>|<item
+name="windowSplashScreenBackground">#\.1vrr</item><item name-"android:background">#1.1YYr</
+for d in android/app/src/main/res/mipmap-*dpi; do
+cp icon.png $d/ic_launcher.png
+cp icon.png $d/ic_launcher_round.png
+cp icon-foreground.png $d/ic_launcher_foreground.png
+done
+sed-i'sl#•-4A-Fa-fN{s\}#\.1yrrl' android/app/src/main/res/values/ic_launcher_background.xml
+* Name: Fixed sianing key and version
+run:I
+mkdir-p~/.android
+cp faktor-debug.keystore ~/.android/debug.keystore
+sed-i"s/versionCode 1/versionCode $((1...+ ${{ github.run_number }}))" android/app/build.gradle
+name: Build
+run: cd android && ./gradlew assembleDebug
+- uses: actions/upload-artifact@vr
+with:
+name: faktor-apk
+path: android/app/build/outputs/apk/debug/app-debug.apk
